@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Digital - Restaurante Elegante</title>
+    <link rel="stylesheet" href="css/menu-style.css">
+    <link rel="stylesheet" href="css/menu-responsive.css">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Container Principal -->
+    <div class="container">
+        
+        <!-- Cabeçalho com Informações do Restaurante -->
+        <header class="menu-header">
+            <div class="header-content">
+                <h1 class="restaurant-title">
+                    <i class="fas fa-utensils"></i>
+                    Menu do Restaurante
+                </h1>
+                <div class="restaurant-info">
+                    <p class="info-item">
+                        <i class="fas fa-star"></i>
+                        Fine Dining • 123 Main St, City
+                    </p>
+                    <p class="info-item">
+                        <i class="fas fa-clock"></i>
+                        Horário: Seg-Sex 10:00–22:00 | Sáb-Dom 11:00–23:00
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de Navegação/Filtros -->
+        <nav class="menu-navigation">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th-large"></i>
+                    Todos os Itens
+                </button>
+                <button class="filter-btn" data-filter="entradas">
+                    <i class="fas fa-appetizer"></i>
+                    Entradas
+                </button>
+                <button class="filter-btn" data-filter="principal">
+                    <i class="fas fa-drumstick-bite"></i>
+                    Pratos Principais
+                </button>
+                <button class="filter-btn" data-filter="sobremesas">
+                    <i class="fas fa-ice-cream"></i>
+                    Sobremesas
+                </button>
+                <button class="filter-btn" data-filter="bebidas">
+                    <i class="fas fa-glass-cheers"></i>
+                    Bebidas
+                </button>
+            </div>
+        </nav>
+
+        <!-- Seção de Entradas -->
+        <section class="menu-section" id="entradas" data-category="entradas">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🍴</span>
+                    Entradas
+                    <span class="item-count">(3 itens)</span>
+                </h2>
+                <p class="section-description">Pequenas delícias para começar sua experiência</p>
+            </div>
+            
+            <div class="table-container">
+                <table class="menu-table">
+                    <thead class="table-header">
+                        <tr>
+                            <th class="item-col">Item</th>
+                            <th class="price-col">Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-body">
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Bruschetta Italiana</h3>
+                                    <div class="item-badges">
+                                        <span class="badge vegetarian">
+                                            <i class="fas fa-leaf"></i>
+                                            Vegetariano
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Pão italiano torrado com tomate fresco, manjericão e azeite de oliva extra virgem
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Italiana</span>
+                                    <span class="tag">Tradicional</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 24,90</span>
+                                <button class="add-to-cart-btn" data-item="Bruschetta Italiana" data-price="24.90">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Carpaccio de Filé Mignon</h3>
+                                    <div class="item-badges">
+                                        <span class="badge premium">
+                                            <i class="fas fa-crown"></i>
+                                            Premium
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Finas fatias de filé mignon cru com rúcula, parmesão e molho de mostarda dijon
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Carne</span>
+                                    <span class="tag">Gourmet</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 38,50</span>
+                                <button class="add-to-cart-btn" data-item="Carpaccio de Filé Mignon" data-price="38.50">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Camarão ao Alho e Óleo</h3>
+                                    <div class="item-badges">
+                                        <span class="badge spicy">
+                                            <i class="fas fa-pepper-hot"></i>
+                                            Picante
+                                        </span>
+                                        <span class="badge seafood">
+                                            <i class="fas fa-fish"></i>
+                                            Frutos do Mar
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Camarões médios grelhados com alho, azeite e pimenta dedo-de-moça
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Frutos do Mar</span>
+                                    <span class="tag">Brasileira</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 42,90</span>
+                                <button class="add-to-cart-btn" data-item="Camarão ao Alho e Óleo" data-price="42.90">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção de Pratos Principais -->
+        <section class="menu-section" id="principal" data-category="principal">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🍽️</span>
+                    Pratos Principais
+                    <span class="item-count">(4 itens)</span>
+                </h2>
+                <p class="section-description">Pratos elaborados para momentos especiais</p>
+            </div>
+            
+            <div class="table-container">
+                <table class="menu-table">
+                    <thead class="table-header">
+                        <tr>
+                            <th class="item-col">Item</th>
+                            <th class="price-col">Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-body">
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Filé Mignon ao Molho Madeira</h3>
+                                    <div class="item-badges">
+                                        <span class="badge premium">
+                                            <i class="fas fa-crown"></i>
+                                            Premium
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Filé mignon grelhado ponto a sua escolha com molho madeira, acompanha purê de batatas e legumes grelhados
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Carne</span>
+                                    <span class="tag">Clássico</span>
+                                    <span class="tag">Acompanhamentos</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 89,90</span>
+                                <button class="add-to-cart-btn" data-item="Filé Mignon ao Molho Madeira" data-price="89.90">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Risotto de Cogumelos Silvestres</h3>
+                                    <div class="item-badges">
+                                        <span class="badge vegetarian">
+                                            <i class="fas fa-leaf"></i>
+                                            Vegetariano
+                                        </span>
+                                        <span class="badge gluten-free">
+                                            <i class="fas fa-seedling"></i>
+                                            Sem Glúten
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Arroz arbório cremoso com mix de cogumelos silvestres, finalizado com parmesão e trufa
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Italiana</span>
+                                    <span class="tag">Cremoso</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 56,80</span>
+                                <button class="add-to-cart-btn" data-item="Risotto de Cogumelos Silvestres" data-price="56.80">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Salmão ao Molho de Maracujá</h3>
+                                    <div class="item-badges">
+                                        <span class="badge healthy">
+                                            <i class="fas fa-heart"></i>
+                                            Saudável
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Salmão grelhado com molho de maracujá, acompanha arroz de açafrão e aspargos salteados
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Peixe</span>
+                                    <span class="tag">Tropical</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 72,50</span>
+                                <button class="add-to-cart-btn" data-item="Salmão ao Molho de Maracujá" data-price="72.50">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                        
+                        <tr class="menu-item">
+                            <td class="item-details">
+                                <div class="item-header">
+                                    <h3 class="item-name">Penne ao Molho Pesto com Tomate Seco</h3>
+                                    <div class="item-badges">
+                                        <span class="badge vegetarian">
+                                            <i class="fas fa-leaf"></i>
+                                            Vegetariano
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="item-description">
+                                    Massa penne com molho pesto tradicional, tomates secos, pinoli e queijo grana padano
+                                </p>
+                                <div class="item-tags">
+                                    <span class="tag">Italiana</span>
+                                    <span class="tag">Massa</span>
+                                </div>
+                            </td>
+                            <td class="item-price">
+                                <span class="price-value">R$ 48,90</span>
+                                <button class="add-to-cart-btn" data-item="Penne ao Molho Pesto" data-price="48.90">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção de Sobremesas -->
+        <section class="menu-section" id="sobremesas" data-category="sobremesas">
+            <!-- Conteúdo similar ao das outras seções -->
+        </section>
+
+        <!-- Seção de Bebidas -->
+        <section class="menu-section" id="bebidas" data-category="bebidas">
+            <!-- Conteúdo similar ao das outras seções -->
+        </section>
+
+        <!-- Carrinho Flutuante -->
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>
+                    <i class="fas fa-shopping-cart"></i>
+                    Seu Pedido
+                    <span class="cart-count">0</span>
+                </h3>
+                <button class="close-cart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items">
+                <!-- Itens do carrinho serão adicionados aqui via JavaScript -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-value">R$ 0,00</span>
+                </div>
+                <button class="checkout-btn">
+                    <i class="fas fa-credit-card"></i>
+                    Fechar Pedido
+                </button>
+            </div>
+        </div>
+
+        <!-- Botão do Carrinho -->
+        <button class="cart-toggle">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge">0</span>
+        </button>
+
+        <!-- Rodapé -->
+        <footer class="menu-footer">
+            <div class="footer-content">
+                <p class="footer-text">
+                    <i class="fas fa-info-circle"></i>
+                    Impostos inclusos. Preços sujeitos a alteração sem aviso prévio.
+                </p>
+                <p class="footer-copyright">
+                    <i class="fas fa-copyright"></i>
+                    2024 Restaurante Fine Dining - Todos os direitos reservados
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/menu-script.js"></script>
+</body>
+</html>

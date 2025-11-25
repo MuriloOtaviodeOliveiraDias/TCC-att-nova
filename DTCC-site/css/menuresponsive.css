@@ -1,0 +1,183 @@
+/* ===== RESPONSIVIDADE ===== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .container {
+        margin: 0;
+    }
+    
+    .restaurant-title {
+        font-size: 2rem;
+    }
+    
+    .filter-buttons {
+        gap: var(--spacing-xs);
+    }
+    
+    .filter-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.9rem;
+    }
+    
+    .cart-sidebar {
+        width: 350px;
+    }
+}
+
+/* Tablets Pequenos */
+@media (max-width: 768px) {
+    .menu-header {
+        padding: var(--spacing-lg);
+    }
+    
+    .restaurant-title {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .restaurant-info {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .info-item {
+        font-size: 1rem;
+    }
+    
+    .menu-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .item-col {
+        width: 60%;
+    }
+    
+    .price-col {
+        width: 40%;
+    }
+    
+    .item-name {
+        font-size: 1.1rem;
+    }
+    
+    .price-value {
+        font-size: 1.3rem;
+    }
+    
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .menu-header {
+        padding: var(--spacing-md);
+    }
+    
+    .restaurant-title {
+        font-size: 1.5rem;
+    }
+    
+    .menu-navigation {
+        padding: var(--spacing-sm);
+    }
+    
+    .filter-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-btn {
+        justify-content: center;
+    }
+    
+    .menu-section {
+        padding: var(--spacing-md);
+    }
+    
+    .table-container {
+        border-radius: var(--border-radius);
+    }
+    
+    .menu-table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .item-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+    
+    .item-badges {
+        align-self: flex-start;
+    }
+    
+    .item-col, .price-col {
+        width: auto;
+    }
+    
+    .item-price {
+        text-align: left;
+        padding: var(--spacing-sm);
+    }
+    
+    .price-value {
+        display: inline;
+        margin-right: var(--spacing-sm);
+        margin-bottom: 0;
+    }
+    
+    .add-to-cart-btn {
+        width: auto;
+        display: inline-flex;
+    }
+    
+    .cart-toggle {
+        bottom: var(--spacing-md);
+        right: var(--spacing-md);
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .footer-text, .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0;
+    }
+}
+
+/* Mobile Pequeno */
+@media (max-width: 360px) {
+    .restaurant-title {
+        font-size: 1.3rem;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+    }
+    
+    .item-name {
+        font-size: 1rem;
+    }
+    
+    .price-value {
+        font-size: 1.1rem;
+    }
+    
+    .add-to-cart-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.9rem;
+    }
+}

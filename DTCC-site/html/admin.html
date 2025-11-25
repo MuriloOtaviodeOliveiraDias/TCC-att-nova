@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Restaurante - Painel Administrativo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/adminresponsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-utensils"></i> Gestão Restaurante</h3>
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="#dashboard" class="nav-link active" data-testid="dashboard-nav" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a></li>
+            <li><a href="#reservas" class="nav-link" data-testid="reservas-nav" onclick="showSection('reservas')">
+                    <i class="fas fa-calendar-alt"></i> Reservas
+                </a></li>
+            <li><a href="#estoque" class="nav-link" data-testid="estoque-nav" onclick="showSection('estoque')">
+                    <i class="fas fa-boxes"></i> Estoque
+                </a></li>
+            <li><a href="#capacidade" class="nav-link" data-testid="capacidade-nav" onclick="showSection('capacidade')">
+                    <i class="fas fa-users"></i> Capacidade
+                </a></li>
+            <li><a href="#rotacao" class="nav-link" data-testid="rotacao-nav" onclick="showSection('rotacao')">
+                    <i class="fas fa-sync-alt"></i> Rotação
+                </a></li>
+            <li><a href="index.html" class="nav-link" data-testid="site-nav">
+                    <i class="fas fa-globe"></i> Ver Site
+                </a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="section-title" data-testid="section-title">Dashboard</h1>
+                <div class="header-actions">
+                    <div class="current-time" id="currentTime" data-testid="current-time"></div>
+                    <div class="restaurant-status" id="restaurantStatus" data-testid="restaurant-status">
+                        <span class="status-indicator" id="statusIndicator"></span>
+                        <span id="statusText">Carregando...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="admin-section active">
+            <div class="dashboard-grid">
+                <div class="stats-card" data-testid="reservas-hoje-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="reservasHoje" data-testid="reservas-hoje-count">0</h3>
+                        <p>Reservas Hoje</p>
+                    </div>
+                </div>
+
+                <div class="stats-card" data-testid="ocupacao-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="ocupacaoAtual" data-testid="ocupacao-atual">0%</h3>
+                        <p>Ocupação Atual</p>
+                    </div>
+                </div>
+
+                <div class="stats-card" data-testid="estoque-baixo-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="estoqueAlerta" data-testid="estoque-alerta-count">0</h3>
+                        <p>Alertas Estoque</p>
+                    </div>
+                </div>
+
+                <div class="stats-card" data-testid="faturamento-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="faturamentoHoje" data-testid="faturamento-hoje">R$ 0</h3>
+                        <p>Faturamento Hoje</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="chart-card">
+                    <h3>Reservas da Semana</h3>
+                    <div class="chart-placeholder" data-testid="chart-reservas">
+                        <canvas id="reservasChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Pratos Mais Pedidos</h3>
+                    <div class="popular-dishes" id="popularDishes" data-testid="popular-dishes">
+                        <!-- Será preenchido via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Atividade Recente</h3>
+                <div class="activity-list" id="activityList" data-testid="activity-list">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservas Section -->
+        <section id="reservas" class="admin-section">
+            <div class="section-header">
+                <h2>Gestão de Reservas</h2>
+                <button class="btn btn-primary" data-testid="nova-reserva-btn" onclick="openReservaModal()">
+                    <i class="fas fa-plus"></i> Nova Reserva
+                </button>
+            </div>
+
+            <div class="reservas-filters" data-testid="reservas-filters">
+                <input type="date" id="filtroData" data-testid="filtro-data" onchange="filtrarReservas()">
+                <select id="filtroStatus" data-testid="filtro-status" onchange="filtrarReservas()">
+                    <option value="">Todos os Status</option>
+                    <option value="confirmada">Confirmada</option>
+                    <option value="pendente">Pendente</option>
+                    <option value="cancelada">Cancelada</option>
+                    <option value="finalizada">Finalizada</option>
+                </select>
+                <input type="text" id="filtroCliente" data-testid="filtro-cliente" placeholder="Buscar cliente..." onkeyup="filtrarReservas()">
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table" data-testid="reservas-table">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>Pessoas</th>
+                            <th>Mesa</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservasTableBody" data-testid="reservas-table-body">
+                        <!-- Será preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Estoque Section -->
+        <section id="estoque" class="admin-section">
+            <div class="section-header">
+                <h2>Controle de Estoque</h2>
+                <button class="btn btn-primary" data-testid="novo-item-btn" onclick="openItemModal()">
+                    <i class="fas fa-plus"></i> Novo Item
+                </button>
+            </div>
+
+            <div class="estoque-summary" data-testid="estoque-summary">
+                <div class="summary-card danger" data-testid="estoque-critico">
+                    <h4 id="criticalCount">0</h4>
+                    <p>Estoque Crítico</p>
+                </div>
+                <div class="summary-card warning" data-testid="estoque-baixo">
+                    <h4 id="lowCount">0</h4>
+                    <p>Estoque Baixo</p>
+                </div>
+                <div class="summary-card success" data-testid="estoque-ok">
+                    <h4 id="okCount">0</h4>
+                    <p>Estoque OK</p>
+                </div>
+            </div>
+
+            <div class="estoque-filters" data-testid="estoque-filters">
+                <select id="filtroCategoria" data-testid="filtro-categoria" onchange="filtrarEstoque()">
+                    <option value="">Todas as Categorias</option>
+                    <option value="carnes">Carnes</option>
+                    <option value="verduras">Verduras</option>
+                    <option value="temperos">Temperos</option>
+                    <option value="bebidas">Bebidas</option>
+                    <option value="massas">Massas</option>
+                    <option value="laticinios">Laticínios</option>
+                </select>
+                <select id="filtroEstatus" data-testid="filtro-estatus" onchange="filtrarEstoque()">
+                    <option value="">Todos os Status</option>
+                    <option value="critico">Crítico</option>
+                    <option value="baixo">Baixo</option>
+                    <option value="ok">OK</option>
+                </select>
+                <input type="text" id="filtroItem" data-testid="filtro-item" placeholder="Buscar item..." onkeyup="filtrarEstoque()">
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table" data-testid="estoque-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Unidade</th>
+                            <th>Mín. Recomendado</th>
+                            <th>Status</th>
+                            <th>Última Atualização</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="estoqueTableBody" data-testid="estoque-table-body">
+                        <!-- Será preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Capacidade Section -->
+        <section id="capacidade" class="admin-section">
+            <div class="section-header">
+                <h2>Monitor de Capacidade</h2>
+                <div class="capacity-controls" data-testid="capacity-controls">
+                    <button class="btn btn-success" data-testid="entrada-cliente-btn" onclick="adicionarCliente()">
+                        <i class="fas fa-user-plus"></i> Entrada
+                    </button>
+                    <button class="btn btn-warning" data-testid="saida-cliente-btn" onclick="removerCliente()">
+                        <i class="fas fa-user-minus"></i> Saída
+                    </button>
+                </div>
+            </div>
+
+            <div class="capacity-display" data-testid="capacity-display">
+                <div class="capacity-meter">
+                    <div class="meter-container">
+                        <div class="meter-fill" id="capacityMeter" data-testid="capacity-meter"></div>
+                        <div class="meter-text">
+                            <span id="currentCapacity" data-testid="current-capacity">0</span> / 
+                            <span id="maxCapacity" data-testid="max-capacity">120</span>
+                        </div>
+                    </div>
+                    <div class="capacity-status-text" id="capacityStatusText" data-testid="capacity-status-text">
+                        Restaurante Vazio
+                    </div>
+                </div>
+            </div>
+
+            <div class="tables-grid" data-testid="tables-grid">
+                <h3>Layout das Mesas</h3>
+                <div class="tables-container" id="tablesContainer" data-testid="tables-container">
+                    <!-- Será gerado via JavaScript -->
+                </div>
+            </div>
+
+            <div class="capacity-history">
+                <h3>Histórico de Ocupação Hoje</h3>
+                <div class="history-chart" id="capacityHistory" data-testid="capacity-history">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Rotação Section -->
+        <section id="rotacao" class="admin-section">
+            <div class="section-header">
+                <h2>Sistema de Rotação de Comida</h2>
+                <button class="btn btn-primary" data-testid="atualizar-rotacao-btn" onclick="atualizarSugestoes()">
+                    <i class="fas fa-sync-alt"></i> Atualizar Sugestões
+                </button>
+            </div>
+
+            <div class="rotation-status" data-testid="rotation-status">
+                <div class="status-card" id="rotationRecommendation" data-testid="rotation-recommendation">
+                    <h3>Recomendação Atual</h3>
+                    <p id="recommendationText" data-testid="recommendation-text">Analisando dados...</p>
+                </div>
+            </div>
+
+            <div class="rotation-priorities">
+                <h3>Prioridades de Produção</h3>
+                <div class="priorities-grid" id="prioritiesGrid" data-testid="priorities-grid">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+
+            <div class="rotation-insights">
+                <h3>Insights e Otimizações</h3>
+                <div class="insights-list" id="insightsList" data-testid="insights-list">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Modal de Nova Reserva -->
+    <div class="modal" id="reservaModal" data-testid="reserva-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="reservaModalTitle">Nova Reserva</h3>
+                <button class="modal-close" onclick="closeReservaModal()" data-testid="reserva-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="reservaForm" data-testid="reserva-form">
+                <div class="form-group">
+                    <label for="reservaCliente">Nome do Cliente</label>
+                    <input type="text" id="reservaCliente" data-testid="reserva-cliente" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservaTelefone">Telefone</label>
+                    <input type="tel" id="reservaTelefone" data-testid="reserva-telefone" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservaData">Data</label>
+                    <input type="date" id="reservaData" data-testid="reserva-data" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservaHora">Horário</label>
+                    <input type="time" id="reservaHora" data-testid="reserva-hora" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservaPessoas">Número de Pessoas</label>
+                    <input type="number" id="reservaPessoas" data-testid="reserva-pessoas" min="1" max="12" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservaMesa">Mesa</label>
+                    <select id="reservaMesa" data-testid="reserva-mesa" required>
+                        <option value="">Selecione uma mesa</option>
+                        <!-- Será preenchido via JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reservaObservacoes">Observações</label>
+                    <textarea id="reservaObservacoes" data-testid="reserva-observacoes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeReservaModal()" data-testid="cancelar-reserva">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" data-testid="salvar-reserva">
+                        Salvar Reserva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Item de Estoque -->
+    <div class="modal" id="itemModal" data-testid="item-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="itemModalTitle">Novo Item</h3>
+                <button class="modal-close" onclick="closeItemModal()" data-testid="item-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="itemForm" data-testid="item-form">
+                <div class="form-group">
+                    <label for="itemNome">Nome do Item</label>
+                    <input type="text" id="itemNome" data-testid="item-nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemCategoria">Categoria</label>
+                    <select id="itemCategoria" data-testid="item-categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="carnes">Carnes</option>
+                        <option value="verduras">Verduras</option>
+                        <option value="temperos">Temperos</option>
+                        <option value="bebidas">Bebidas</option>
+                        <option value="massas">Massas</option>
+                        <option value="laticinios">Laticínios</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="itemQuantidade">Quantidade</label>
+                    <input type="number" id="itemQuantidade" data-testid="item-quantidade" min="0" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemUnidade">Unidade</label>
+                    <select id="itemUnidade" data-testid="item-unidade" required>
+                        <option value="">Selecione uma unidade</option>
+                        <option value="kg">Quilogramas (kg)</option>
+                        <option value="g">Gramas (g)</option>
+                        <option value="l">Litros (l)</option>
+                        <option value="ml">Mililitros (ml)</option>
+                        <option value="un">Unidades (un)</option>
+                        <option value="pct">Pacotes (pct)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="itemMinimo">Quantidade Mínima</label>
+                    <input type="number" id="itemMinimo" data-testid="item-minimo" min="0" step="0.1" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeItemModal()" data-testid="cancelar-item">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" data-testid="salvar-item">
+                        Salvar Item
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>
